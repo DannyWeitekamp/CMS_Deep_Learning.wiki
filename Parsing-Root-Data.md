@@ -2,6 +2,8 @@
 
 ## Table of contents:
 1. [Functions](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Parsing-Root-Data#functions)
+1. [Functions](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Parsing-Root-Data#classes)
+1. [Functions](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Parsing-Root-Data#examples)
 
 
 ##Functions
@@ -38,3 +40,8 @@ Takes the name of an object and a list of properties (Columns). Expands like So
         	leaves, columns
         	leaves: The a list of fully qualified leaf names
         	columns: The a list of column names. Expanded if a DataProcessingProcedure was given.
+
+##Classes
+###DataProcessingProcedure
+
+##Examples
