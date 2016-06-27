@@ -1,6 +1,7 @@
 #Parsing Root Data
 
-##Table of Contents
+## Table of contents:
+1. [Functions](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Parsing-Root-Data/_edit#functions)
 
 
 ##Functions
