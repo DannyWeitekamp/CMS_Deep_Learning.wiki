@@ -1,5 +1,8 @@
 #Parsing Root Data
 
+##Table of Contents
+
+
 ##Functions
 ###ROOT_to_pandas
 
@@ -16,3 +19,21 @@ Extracts values from a .root file and writes them to a pandas frame. Essentially
         	if not seet
         verbosity: 0:No print output, 1:Some, 2:A lot of the table is printed
     )
+
+###leaves_from_obj
+
+Path: [CMS_SURF_2016](https://github.com/DannyWeitekamp/CMS_SURF_2016).[utils](https://github.com/DannyWeitekamp/CMS_SURF_2016/tree/master/utils).[data_parse](https://github.com/DannyWeitekamp/CMS_SURF_2016/blob/master/utils/data_parse.py).[leaves_from_obj](https://github.com/DannyWeitekamp/CMS_SURF_2016/blob/master/utils/data_parse.py#L44)
+
+Takes the name of an object and a list of properties (Columns). Expands like So 
+		leaves_from_obj("ObjectName", ["Prop1, "Prop2", "Prop3"]) ->
+		 ["ObjectName.Prop1, "ObjectName.Prop2", "ObjectName.Prop3"] , ["Prop1, "Prop2", "Prop3"]
+		Can also take in DataProcessingProcedures which it will properly expand in the column output
+
+    (list leaves, list columns) leaves_from_obj(
+        	objname: The name of the object
+        	input_leaves: The name of its properties ted
+    )
+    # Returns
+        	leaves, columns
+        	leaves: The a list of fully qualified leaf names
+        	columns: The a list of column names. Expanded if a DataProcessingProcedure was given.
