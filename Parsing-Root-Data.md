@@ -60,5 +60,62 @@ particle_frame = ROOT_to_pandas("../data/ttbar_13TeV_80.root",
                                "Particle.PID", "Particle.Charge"],
                               columns=["E", "Px", "Py", "Pz", "PID", "Charge"],
                               verbosity=1)
+```
+Or save ourselves some typing with leaves_from_obj()
+```python
+from CMS_SURF_2016.utils.data_parse import leaves_from_obj
+columns= ["PT", "Eta", "Phi", "T"]
+leaves, columns = leaves_from_obj("Jet", columns)
+jet_frame = ROOT_to_pandas("../data/ttbar_13TeV_80.root",
+                             leaves,
+                              columns=columns,
+                              verbosity=1)
+```
+And with DataProcessingProcedures we can get really fancy
+```python
+import numpy as np
+from CMS_SURF_2016.utils.data_parse import DataProcessingProcedure
 
+#Define the speed of light C
+C = np.float64(2.99792458e8);  
+# Define a function that converts [Energy, Eta, Phi] to [E/c, Px, Py, Pz]
+def four_vec_func(inputs):
+        E = inputs[0]
+        Eta = inputs[1]
+        Phi = inputs[2]
+        E_over_c = E/C
+        px = E_over_c * np.sin(Phi) * np.cos(Eta) 
+        py = E_over_c * np.sin(Phi) * np.sin(Eta)
+        pz = E_over_c * np.cos(Phi)
+        return [E_over_c, px, py, pz]
+four_vec_inputs, dummy = leaves_from_obj("Photon", ["E", "Eta", "Phi"])
+
+#Define a procedure that uses four_vec_func to make the conversion from
+#    four_vec_inputs (i.e [Photon.E, Photon.Eta, Photon.Phi]) to ["E/c", "Px","Py","Pz"]
+four_vec_proc = DataProcessingProcedure(four_vec_func, four_vec_inputs, ["E/c", "Px","Py","Pz"])
+
+# Define a function that takes in nothing [] and outputs [22] the PID of a Photon
+def PID_func(inputs):
+    return [22]
+
+#Define a procedure that uses PID_func to insert the photon PID=22 in to the table
+PID_proc = DataProcessingProcedure(PID_func, [], ["PID"])
+
+#If the processing we need to do is simple we can also just use a lambda
+#Define a procedure that just outputs 0
+charge_proc = DataProcessingProcedure(lambda x:[0], [], ["Charge"])
+
+#Pass in our column names and procedures. The procedures will be replaced by their outputs
+columns=[four_vec_proc, PID_proc, charge_proc]
+leaves, columns = leaves_from_obj("Photon", columns)
+
+#Extract the table from the root file
+photon_frame = ROOT_to_pandas("../data/ttbar_13TeV_80.root",
+                      leaves,
+                      columns=columns,
+                      verbosity=1)
+```
+We can then save this for later in HDF5 format
+```python
+frame.to_hdf("ttbar_13TeV_80.h5", 'data')
 ```
