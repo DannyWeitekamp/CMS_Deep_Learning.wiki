@@ -1,7 +1,7 @@
 #Parsing Root Data
 
 ## Table of contents:  
-1. [Titans](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Parsing-Root-Data#titans
+1. [Titans](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Parsing-Root-Data#titans)
 2. [Functions](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Parsing-Root-Data#functions)
 3. [Classes](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Parsing-Root-Data#classes)
 4. [Examples](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Parsing-Root-Data#examples)
