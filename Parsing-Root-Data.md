@@ -1,10 +1,14 @@
 #Parsing Root Data
 
 ## Table of contents:
-1. [Functions](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Parsing-Root-Data#functions)
-1. [Classes](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Parsing-Root-Data#classes)
-1. [Examples](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Parsing-Root-Data#examples)
+1. [Titans](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Parsing-Root-Data#function
+2. [Functions](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Parsing-Root-Data#functions)
+3. [Classes](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Parsing-Root-Data#classes)
+4. [Examples](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Parsing-Root-Data#examples)
 
+##Titans
+For those of you with access the CMS titans machine, navigate here for a tutorial:
+/notebooks/dweitekamp/CMS_SURF_2016/data_parse/Delphi_Parse.ipynb
 
 ##Functions
 ###ROOT_to_pandas
