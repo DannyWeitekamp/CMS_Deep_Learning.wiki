@@ -8,7 +8,9 @@
 
 ##Titans
 For those of you with access the CMS titans machine, navigate here for a tutorial:
+```
 /notebooks/dweitekamp/CMS_SURF_2016/data_parse/Delphi_Parse.ipynb
+```
 
 ##Functions
 ###ROOT_to_pandas
