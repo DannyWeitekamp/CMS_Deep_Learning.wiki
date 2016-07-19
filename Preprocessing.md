@@ -1,4 +1,4 @@
-#Parsing Root Data
+#Preprocessing Pandas Tables -> numpy Training Data
 
 ## Table of contents:  
 1. [ObjectProfile](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Preprocessing#objectprofile)
