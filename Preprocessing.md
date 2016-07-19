@@ -2,7 +2,7 @@
 
 ## Table of contents:  
 1. [ObjectProfile](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Preprocessing#objectprofile)
-2. [ObjectProfile](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Preprocessing#preprocessFromPandas_label_dir_pairs)
+2. [preprocessFromPandas_label_dir_pairs](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Preprocessing#preprocessFromPandas_label_dir_pairs)
 2. 
 
 ##ObjectProfile
