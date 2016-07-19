@@ -1,0 +1,32 @@
+#Parsing Root Data
+
+## Table of contents:  
+1. [ObjectProfile](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Preprocessing#objectprofile)
+2. [ObjectProfile](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Preprocessing#preprocessFromPandas_label_dir_pairs)
+2. 
+
+##ObjectProfile
+ An object containing processing instructions for each observable object 
+
+***Arguements:***
+* `name`- The name of the data type (i.e. Electron, Photon, EFlowTrack, etc.)
+* `max_size`- The maximum number of objects to use in training
+* `sort_columns`- What columns to sort on (See pandas.DataFrame.sort)
+* `sort_ascending`-  Whether each column will be sorted ascending or decending (See pandas.DataFrame.sort)
+* `query` - A selection query string to use before truncating the data (See pands.DataFrame.query)
+				shuffle 	-- Whether or not to shuffle the data
+
+##preprocessFromPandas_label_dir_pairs
+ Gets training data from folders of pandas tables
+
+***Arguements:***
+* `label_dir_pairs`- a list of tuples of the form (label, directory) where the directory contains tables containing data of all the same event types.
+* `start`- Where to start reading (as if all of the files are part of one long list)
+* `num_samples`- The number of samples to reading
+* `object_profiles`- A list of ObjectProfile(s) corresponding to each type of observable object and its preprocessing steps
+* `observ_types`- The column headers for the data to be read from the panadas table
+
+***Returns:***
+Training data with its correspoinding labels
+`(X_train, Y_train)`
+
