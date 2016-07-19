@@ -111,6 +111,10 @@ print("Test_Accuracy:",accuracy)
 plot(model, to_file='model3.png', show_shapes=True, show_layer_names=False)
 display(Image("model3.png"))
 ```
+Output:
+```markdown
+
+```
 But what if I lose everything and can't regenerate the trial, or what if I just want to get my results back without having to look at the code that generated it. Well you can just search through your archive and everything that you've done is all there. 
 ```python
 trials = get_all_trials(trial_dir)
@@ -127,4 +131,24 @@ for p in pps:
 
 pps = get_all_preprocessing(trial_dir)
 print("Deleted all preprocessing?:", len(pps) == 0)
+```
+Output:
+```markdown
+--------------------------------------------------
+TRIAL SUMMARY (b5e19d2b2e3afc6be320c1e41bd69f548933d86e)
+    Index_Info:
+        val_acc = 0.145, name = MyKerasTrial
+    Preprocessing:
+        __main__.myGetXY(1000,1,b=784,d=10), __main__.myGetXY(1000,1,b=784,d=10)
+    Compilation:
+        optimizer=rmsprop, loss=categorical_crossentropy, metrics=[u'accuracy']
+    Fit:
+        batch_size=32, nb_epoch=19, callbacks=[{u'patience': 10, u'verbose': 1, u'type': u'EarlyStopping', u'mode': u'auto', u'monitor': u'val_loss'}], validation_split=0.2, shuffle=True
+--------------------------------------------------
+('Deleted all trials?:', True)
+--------------------------------------------------
+PreprocessingProcedure ('9afe8f1ad512dfae5c2d399cbd25941f7662dc9a')
+    __main__.myGetXY(1000,1,b=784,d=10)
+--------------------------------------------------
+('Deleted all preprocessing?:', True)
 ```
