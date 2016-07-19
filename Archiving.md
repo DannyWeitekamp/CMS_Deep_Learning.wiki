@@ -112,10 +112,22 @@ plot(model, to_file='model3.png', show_shapes=True, show_layer_names=False)
 display(Image("model3.png"))
 ```
 Output:
-```markdown
 
+<img src="https://github.com/DannyWeitekamp/CMS_SURF_2016/blob/master/docs/WIKI_ARCHIVE_3.png" width="400" height="400" />
+
+<img src="https://github.com/DannyWeitekamp/CMS_SURF_2016/blob/master/docs/WIKI_ARCHIVE_2.png" width="400" height="400" />
+
+
+```markdown
+Preprocessing step '9afe8f1ad512dfae5c2d399cbd25941f7662dc9a' read from archive
+1000/1000 [==============================] - 0s     
+
+
+('Test_Loss:', 2.3032687377929686)
+('Test_Accuracy:', 0.11700000000000001)
 ```
-But what if I lose everything and can't regenerate the trial, or what if I just want to get my results back without having to look at the code that generated it. Well you can just search through your archive and everything that you've done is all there. 
+![Model](https://github.com/DannyWeitekamp/CMS_SURF_2016/blob/master/docs/WIKI_ARCHIVE_1.png)
+But what if I lose everything and can't regenerate the trial, or what if I just want to get my results back without having to use the code that generated it? Well you can just search through your archive and everything that you've done is all there! 
 ```python
 trials = get_all_trials(trial_dir)
 for t in trials:
