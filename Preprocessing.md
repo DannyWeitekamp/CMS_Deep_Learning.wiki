@@ -3,7 +3,7 @@
 ## Table of contents:  
 1. [ObjectProfile](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Preprocessing#objectprofile)
 2. [preprocessFromPandas_label_dir_pairs](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Preprocessing#preprocessFromPandas_label_dir_pairs)
-2. 
+3. [Examples] (https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Preprocessing#examples)
 
 ##ObjectProfile
  An object containing processing instructions for each observable object 
@@ -29,4 +29,7 @@
 ***Returns:***
 Training data with its correspoinding labels
 `(X_train, Y_train)`
+
+##Examples
+
 
