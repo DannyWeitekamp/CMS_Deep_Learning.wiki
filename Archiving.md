@@ -54,7 +54,7 @@ model.add(merged)
 model.add(Dense(10, activation='softmax', name=namer.get('dense')))
 model.add(Dense(10, activation='softmax', name=namer.get('dense')))
 ```
-To keep track of absolutely everything we need to wrap our Keras code in a KerasTrial so that everything that we input can be saved and cryptographically hashed for unique identification. Even our preprocessing step needs to be stored. Preprocessing includes grabbing our training data, padding, sorting, truncating, etc. Even if we are only grabbing data and not processing it in any way, we need some way of keeping track of what data was used in our training. To accomplish this we use the PreprocessingProcedure object, which like the KerasTrial has the ability to archive preprocessed data so that the preprocessing step can be skipped if it has already been computed before. 
+To keep track of absolutely everything we need to wrap our Keras code in a KerasTrial so that everything that we input can be saved and cryptographically hashed for unique identification. Even our preprocessing step needs to be stored. Preprocessing includes grabbing our training data, padding, sorting, truncating, etc. Even if we are only grabbing data — not preprocessing it in any way, we still need some way of keeping track of what data was used in our training. To accomplish this we use the PreprocessingProcedure object, which like the KerasTrial has the ability to archive preprocessed data so that the preprocessing step can be skipped if it has already been computed before. 
 ```python
 #Define a function for our PreprocessingProcedure. Note: it must return X,Y
 def myGetXY(thousand, one, b=784, d=10):
