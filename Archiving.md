@@ -68,15 +68,14 @@ def myGetXY(thousand, one, b=784, d=10):
 
 #Define a list of two DataProcedures for the model to be fit on one after the other 
 #We include as arguments to DataProcedures the function that generates our training data its arguments
-data = [DataProcedure(archive_dir, myGetXY, 1000, 1, b=784, d=10) for i in range(2)]
-val_data = DataProcedure(archive_dir, myGetXY, 1000, 1, b=784, d=10)
+data = [DataProcedure(archive_dir, True, myGetXY, 1000, 1, b=784, d=10) for i in range(2)]
+val_data = DataProcedure(archive_dir, True,myGetXY, 1000, 1, b=784, d=10)
 
 #Build our KerasTrial object and name it
 trial = KerasTrial(archive_dir, name="MyKerasTrial", model=model)
 #Set the training data
-trial.setTrain(train_procedure=data,
-				samples_per_epoch=1000)
-trial.setValidation(val_data)
+trial.setTrain(train_procedure=data)
+trial.setValidation(.2)
 #Set the compilation paramters
 trial.setCompilation(optimizer='rmsprop',
               loss='categorical_crossentropy',
@@ -99,11 +98,11 @@ from IPython.display import Image, display
 history = trial.get_history()
 plot_history([('myhistory', history)])
 
-test_pp = PreprocessingProcedure(trial_dir, myGetXY, 1000, 1, b=784, d=10)
+test_pp = [DataProcedure(archive_dir,True, myGetXY, 1000, 1, b=784, d=10) for i in range(2)]
 test_X, test_Y = test_pp.get_XY()
 #And even the model and weights are still intact
 model = trial.compile(loadweights=True)
-ev = model.evaluate(test_X, test_Y)
+ev = trial.test(test_pp)
 loss = ev[0]
 accuracy = ev[1]
 
@@ -123,12 +122,12 @@ Output:
 ![Model](https://github.com/DannyWeitekamp/CMS_SURF_2016/blob/master/docs/WIKI_ARCHIVE_1.png)
 
 ```markdown
-Preprocessing step '9afe8f1ad512dfae5c2d399cbd25941f7662dc9a' read from archive
-1000/1000 [==============================] - 0s     
+DataProcedure results 'f630227125ebbd009156bc108c71da5c055b3dae' read from archive
+ 768/1000 [======================>.......] - ETA: 0sDataProcedure results 'f630227125ebbd009156bc108c71da5c055b3dae' read from archive
+ 800/1000 [=======================>......] - ETA: 0s
 
-
-('Test_Loss:', 2.3032687377929686)
-('Test_Accuracy:', 0.11700000000000001)
+('Test_Loss:', 2.3548251056671141)
+('Test_Accuracy:', 0.091999999999999998)
 ```
 
 We can also do our fit using generators instead of using `setFit()` we use `setFit_Generator()`. We also must pass a `DataProcedure` that returns a generator into `setTrain()`. For `setValidation()` we can use either a `DataProcedure` that returns regular data (X,Y) or a generator.
@@ -141,7 +140,7 @@ def myGen(dps, batch_size):
             raise TypeError("Only takes DataProcedure got" % type(dp))
     while True:
         for i in range(0,len(dps)):            
-            X,Y = dps[i].getXY()
+            X,Y = dps[i].getData()
             if(isinstance(X,list) == False): X = [X]
             if(isinstance(Y,list) == False): Y = [Y]
             tot = Y[0].shape[0]
@@ -150,14 +149,14 @@ def myGen(dps, batch_size):
                 end = start+min(batch_size, tot-start)
                 yield [x[start:end] for x in X], [y[start:end] for y in Y]
 
-train_proc = DataProcedure(archive_dir,myGen,data,100)
+train_proc = DataProcedure(archive_dir,True,myGen,data,100)
 
 #Build our KerasTrial object and name it
 trial = KerasTrial(archive_dir, name="MyKerasTrial", model=model)
 #Set the training data
 trial.setTrain(train_procedure=train_proc,
 				samples_per_epoch=1000)
-trial.setValidation(val_data)
+trial.setValidation(train_proc, nb_val_samples=100)
 #Set the compilation paramters
 trial.setCompilation(optimizer='rmsprop',
               loss='categorical_crossentropy',
@@ -169,6 +168,22 @@ trial.setFit_Generator(callbacks = [earlystopping], nb_epoch=18)
 #Execute the trial running fitting on each DataProcedure in turn 
 trial.execute()
 print("OK IT FINISHED!")
+
+ev = trial.test(train_proc, 1000)
+loss = ev[0]
+accuracy = ev[1]
+
+print('\n')
+print("Test_Loss:",loss)
+print("Test_Accuracy:",accuracy)
+```
+```markdown
+DataProcedure results 'f630227125ebbd009156bc108c71da5c055b3dae' read from archive
+ DataProcedure results 'f630227125ebbd009156bc108c71da5c055b3dae' read from archive
+
+
+('Test_Loss:', 2.2868499279022219)
+('Test_Accuracy:', 0.13299999833106996)
 ```
 
 But what if I lose everything and can't regenerate the trial, or what if I just want to get my results back without having to use the code that generated it? Well you can just search through your archive and everything that you've done is all there! 
@@ -191,32 +206,37 @@ print("Deleted all preprocessing?:", len(pps) == 0)
 Output:
 ```markdown
 --------------------------------------------------
-TRIAL SUMMARY (21b1e295ae9eec3f67241bfda13a87ef30c88376)
+TRIAL SUMMARY (1fc8a8a67063eb3f5c1209b9af76ceb5f5746b88)
     Record_Info:
-        num_validation = 0.0, num_train = 2000.0, elapse_time = 2.186328, name = MyKerasTrial, fit_cycles = 2
+        elapse_time = 0.975623, fit_cycles = 1, name = MyKerasTrial, num_test = 1000, num_train = 1000.0, num_validation = 0.0, test_acc = 0.0979999992996, test_loss = 2.31007232666, val_acc = 0.170000001788
     Training:
-        __main__.myGetXY(1000,1,b=784,d=10), __main__.myGetXY(1000,1,b=784,d=10)
-    Compilation:
-        optimizer=rmsprop, loss=categorical_crossentropy, metrics=[u'accuracy']
-    Fit:
-        batch_size=32, nb_epoch=18, callbacks=[{u'patience': 10, u'verbose': 1, u'type': u'EarlyStopping', u'mode': u'auto', u'monitor': u'val_loss'}], validation_split=0.0, shuffle=True
---------------------------------------------------
---------------------------------------------------
-TRIAL SUMMARY (e3c2c2ef39d62e28b5f0fd2784cccc2f18bde83f)
-    Record_Info:
-        num_train = 1000.0, name = MyKerasTrial, fit_cycles = 1, num_validation = 0.0, val_acc = 0.103, elapse_time = 1.182729
-    Training:
-        __main__.myGen([<CMS_SURF_2016.utils.archiving.DataProcedure object at 0x7f4eb7e6c890>, <CMS_SURF_2016.utils.archiving.DataProcedure object at 0x7f4eb7e6c950>],100,)
+        __main__.myGen([<CMS_SURF_2016.utils.archiving.DataProcedure object at 0x7fa9e3827c90>, <CMS_SURF_2016.utils.archiving.DataProcedure object at 0x7fa9e3827d10>],100,)
+        samples_per_epoch = 1000
+    Validation:
+        __main__.myGen([<CMS_SURF_2016.utils.archiving.DataProcedure object at 0x7fa9e3827e10>, <CMS_SURF_2016.utils.archiving.DataProcedure object at 0x7fa9e3827e90>],100,)
+        nb_val_samples = 100
     Compilation:
         optimizer=rmsprop, loss=categorical_crossentropy, metrics=[u'accuracy']
     Fit:
         batch_size=32, nb_epoch=18, callbacks=[{u'patience': 10, u'verbose': 1, u'type': u'EarlyStopping', u'mode': u'auto', u'monitor': u'val_loss'}], validation_split=0.0, shuffle=True, class_weight=True
 --------------------------------------------------
+--------------------------------------------------
+TRIAL SUMMARY (e7ef32d0bf5e6f4d6893812da59c3e59eb291f8f)
+    Record_Info:
+        elapse_time = 2.542489, fit_cycles = 2, name = MyKerasTrial, num_test = 1000, num_train = 1600.0, num_validation = 400.0, test_acc = 0.109, test_loss = 2.33810310555, val_acc = 0.13
+    Training:
+        __main__.myGetXY(1000,1,b=784,d=10), __main__.myGetXY(1000,1,b=784,d=10)
+    Validation:
+        validation_split = 0.2
+    Compilation:
+        optimizer=rmsprop, loss=categorical_crossentropy, metrics=[u'accuracy']
+    Fit:
+        batch_size=32, nb_epoch=18, callbacks=[{u'patience': 10, u'verbose': 1, u'type': u'EarlyStopping', u'mode': u'auto', u'monitor': u'val_loss'}], validation_split=0.2, shuffle=True
+--------------------------------------------------
 ('Deleted all trials?:', True)
 --------------------------------------------------
-DataProcedure ('c18f00c98d0b41a5fc864a81f91a8546cbd8df53')
+DataProcedure ('f630227125ebbd009156bc108c71da5c055b3dae')
     __main__.myGetXY(1000,1,b=784,d=10)
 --------------------------------------------------
 ('Deleted all data?:', True)
-
 ```
