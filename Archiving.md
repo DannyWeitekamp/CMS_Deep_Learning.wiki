@@ -54,9 +54,9 @@ model.add(merged)
 model.add(Dense(10, activation='softmax', name=namer.get('dense')))
 model.add(Dense(10, activation='softmax', name=namer.get('dense')))
 ```
-To keep track of absolutely everything we need to wrap our Keras code in a KerasTrial so that everything that we input can be saved and cryptographically hashed for unique identification. Even our preprocessing step needs to be stored. Preprocessing includes grabbing our training data, padding, sorting, truncating, etc. Even if we are only grabbing data — not preprocessing it in any way, we still need some way of keeping track of what data was used in our training. To accomplish this we use the PreprocessingProcedure object, which like the KerasTrial has the ability to archive preprocessed data so that the preprocessing step can be skipped if it has already been computed before. 
+To keep track of absolutely everything we need to wrap our Keras code in a `KerasTrial` so that everything that we input can be saved and cryptographically hashed for unique identification. The functions we use to get and preprocess our data need to be wrapped in `DataProcedure`s. The `DataProcedure` class wraps any function that returns a tuple (X,Y) or a generator which may also be constructed from `DataProcedure`s. We pass our `DataProcedure`s into `setTrain()` and `setValidation()`. When the `exectute()` is called they grab the data and start training.
 ```python
-#Define a function for our PreprocessingProcedure. Note: it must return X,Y
+#Define a function for our DataProcedure. Note: it must return X,Y
 def myGetXY(thousand, one, b=784, d=10):
 	data_1 = np.random.random((thousand, b))
 	data_2 = np.random.random((thousand, b))
@@ -66,23 +66,26 @@ def myGetXY(thousand, one, b=784, d=10):
 	Y = labels
 	return X, Y
 
-#Define a list of two preprocessing procedures for the model to be fit on one after the other 
-#We include as arguments to PreprocessingProcedure the function that generates our training data its arguments
-preprocessing = [PreprocessingProcedure(trial_dir, myGetXY, 1000, 1, b=784, d=10) for i in range(2)]
+#Define a list of two DataProcedures for the model to be fit on one after the other 
+#We include as arguments to DataProcedures the function that generates our training data its arguments
+data = [DataProcedure(archive_dir, myGetXY, 1000, 1, b=784, d=10) for i in range(2)]
+val_data = DataProcedure(archive_dir, myGetXY, 1000, 1, b=784, d=10)
 
 #Build our KerasTrial object and name it
-trial = KerasTrial(trial_dir, name="MyKerasTrial", model=model)
-#Set the preprocessing data
-trial.setPreprocessing(preprocessing)
+trial = KerasTrial(archive_dir, name="MyKerasTrial", model=model)
+#Set the training data
+trial.setTrain(train_procedure=data,
+				samples_per_epoch=1000)
+trial.setValidation(val_data)
 #Set the compilation paramters
 trial.setCompilation(optimizer='rmsprop',
               loss='categorical_crossentropy',
               metrics=['accuracy']
               )
 #Set the fit parameters
-trial.setFit(callbacks = [earlystopping], nb_epoch=19, batch_size=32, validation_split=.2)
+trial.setFit(callbacks = [earlystopping], nb_epoch=18)
 ```
-Finally we can execute everything using the parameters that we just set.
+Finally we can execute everything using the parameters that we just set. If we were to run `execute()` a second time it would simply tell us that the trial had already been completed. If we really want to run the trial again...TODO(write about redo)
 ```python
 #Execute the trial running fitting on each preprocessing procedure in turn 
 trial.execute()
@@ -104,12 +107,12 @@ ev = model.evaluate(test_X, test_Y)
 loss = ev[0]
 accuracy = ev[1]
 
+plot(model, to_file='model3.png', show_shapes=True, show_layer_names=False)
+display(Image("model3.png"))
+
 print('\n')
 print("Test_Loss:",loss)
 print("Test_Accuracy:",accuracy)
-
-plot(model, to_file='model3.png', show_shapes=True, show_layer_names=False)
-display(Image("model3.png"))
 ```
 Output:
 
@@ -117,6 +120,7 @@ Output:
 
 <img src="https://github.com/DannyWeitekamp/CMS_SURF_2016/blob/master/docs/WIKI_ARCHIVE_2.png" width="400" height="400" />
 
+![Model](https://github.com/DannyWeitekamp/CMS_SURF_2016/blob/master/docs/WIKI_ARCHIVE_1.png)
 
 ```markdown
 Preprocessing step '9afe8f1ad512dfae5c2d399cbd25941f7662dc9a' read from archive
@@ -126,7 +130,47 @@ Preprocessing step '9afe8f1ad512dfae5c2d399cbd25941f7662dc9a' read from archive
 ('Test_Loss:', 2.3032687377929686)
 ('Test_Accuracy:', 0.11700000000000001)
 ```
-![Model](https://github.com/DannyWeitekamp/CMS_SURF_2016/blob/master/docs/WIKI_ARCHIVE_1.png)
+
+We can also do our fit using generators instead of using `setFit()` we use `setFit_Generator()`. We also must pass a `DataProcedure` that returns a generator into `setTrain()`. For `setValidation()` we can use either a `DataProcedure` that returns regular data (X,Y) or a generator.
+
+```python
+def myGen(dps, batch_size):
+    if(isinstance(dps, list) == False): dps = [dps]
+    for dp in dps:
+        if(isinstance(dp, DataProcedure) == False):
+            raise TypeError("Only takes DataProcedure got" % type(dp))
+    while True:
+        for i in range(0,len(dps)):            
+            X,Y = dps[i].getXY()
+            if(isinstance(X,list) == False): X = [X]
+            if(isinstance(Y,list) == False): Y = [Y]
+            tot = Y[0].shape[0]
+            assert tot == X[0].shape[0]
+            for start in range(0, tot, batch_size):
+                end = start+min(batch_size, tot-start)
+                yield [x[start:end] for x in X], [y[start:end] for y in Y]
+
+train_proc = DataProcedure(archive_dir,myGen,data,100)
+
+#Build our KerasTrial object and name it
+trial = KerasTrial(archive_dir, name="MyKerasTrial", model=model)
+#Set the training data
+trial.setTrain(train_procedure=train_proc,
+				samples_per_epoch=1000)
+trial.setValidation(val_data)
+#Set the compilation paramters
+trial.setCompilation(optimizer='rmsprop',
+              loss='categorical_crossentropy',
+              metrics=['accuracy']
+              )
+#Set the fit parameters
+trial.setFit_Generator(callbacks = [earlystopping], nb_epoch=18)
+
+#Execute the trial running fitting on each DataProcedure in turn 
+trial.execute()
+print("OK IT FINISHED!")
+```
+
 But what if I lose everything and can't regenerate the trial, or what if I just want to get my results back without having to use the code that generated it? Well you can just search through your archive and everything that you've done is all there! 
 ```python
 trials = get_all_trials(trial_dir)
@@ -147,20 +191,32 @@ print("Deleted all preprocessing?:", len(pps) == 0)
 Output:
 ```markdown
 --------------------------------------------------
-TRIAL SUMMARY (b5e19d2b2e3afc6be320c1e41bd69f548933d86e)
-    Index_Info:
-        val_acc = 0.145, name = MyKerasTrial
-    Preprocessing:
+TRIAL SUMMARY (21b1e295ae9eec3f67241bfda13a87ef30c88376)
+    Record_Info:
+        num_validation = 0.0, num_train = 2000.0, elapse_time = 2.186328, name = MyKerasTrial, fit_cycles = 2
+    Training:
         __main__.myGetXY(1000,1,b=784,d=10), __main__.myGetXY(1000,1,b=784,d=10)
     Compilation:
         optimizer=rmsprop, loss=categorical_crossentropy, metrics=[u'accuracy']
     Fit:
-        batch_size=32, nb_epoch=19, callbacks=[{u'patience': 10, u'verbose': 1, u'type': u'EarlyStopping', u'mode': u'auto', u'monitor': u'val_loss'}], validation_split=0.2, shuffle=True
+        batch_size=32, nb_epoch=18, callbacks=[{u'patience': 10, u'verbose': 1, u'type': u'EarlyStopping', u'mode': u'auto', u'monitor': u'val_loss'}], validation_split=0.0, shuffle=True
+--------------------------------------------------
+--------------------------------------------------
+TRIAL SUMMARY (e3c2c2ef39d62e28b5f0fd2784cccc2f18bde83f)
+    Record_Info:
+        num_train = 1000.0, name = MyKerasTrial, fit_cycles = 1, num_validation = 0.0, val_acc = 0.103, elapse_time = 1.182729
+    Training:
+        __main__.myGen([<CMS_SURF_2016.utils.archiving.DataProcedure object at 0x7f4eb7e6c890>, <CMS_SURF_2016.utils.archiving.DataProcedure object at 0x7f4eb7e6c950>],100,)
+    Compilation:
+        optimizer=rmsprop, loss=categorical_crossentropy, metrics=[u'accuracy']
+    Fit:
+        batch_size=32, nb_epoch=18, callbacks=[{u'patience': 10, u'verbose': 1, u'type': u'EarlyStopping', u'mode': u'auto', u'monitor': u'val_loss'}], validation_split=0.0, shuffle=True, class_weight=True
 --------------------------------------------------
 ('Deleted all trials?:', True)
 --------------------------------------------------
-PreprocessingProcedure ('9afe8f1ad512dfae5c2d399cbd25941f7662dc9a')
+DataProcedure ('c18f00c98d0b41a5fc864a81f91a8546cbd8df53')
     __main__.myGetXY(1000,1,b=784,d=10)
 --------------------------------------------------
-('Deleted all preprocessing?:', True)
+('Deleted all data?:', True)
+
 ```
