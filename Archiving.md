@@ -34,7 +34,7 @@ class LayerNamer:
 
 namer = LayerNamer()
 
-trial_dir = 'MyTrialDir/'
+trial_dir = 'MyArchiveDir/'
 
 #Define callback
 earlystopping = EarlyStopping(patience=10, verbose=1)
