@@ -2,16 +2,20 @@
 
 ## Table of contents:  
 ###New Format
-1. [Examples](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Parsing-Root-Data#examples)
+1. [Intro](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Parsing-Root-Data#Intro)
+2. [Examples](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Parsing-Root-Data#examples)
 
 ###Old Format
 1. [Titans](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Parsing-Root-Data#titans)
 2. [Functions](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Parsing-Root-Data#functions)
 3. [Classes](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Parsing-Root-Data#classes)
-4. [Examples](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Parsing-Root-Data#examples)
+4. [Examples](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Parsing-Root-Data#examples-1)
 
 ##New Format
+###Intro
+To speed up our preprocessing and make it more flexible we first need to parse our data from the root files and put them in pandas tables. In order to do this we must call [delphes_parse.py](https://github.com/DannyWeitekamp/CMS_SURF_2016/blob/master/utils/delphes_parse.py). We can store our pandas tables in two different formats HDF5 or msgpack. HDF5 is the prefered format but some machines (i.e CSCS) do not support this format when used in conjunction with PyTables. Pandas requires PyTables to write in HDF5 so if we want to run our parsing and/or preprocessing steps on a machine that does not support PyTables then we need to resort to the msgpack format, which has the disadvantage of only being readable all at once as opposed to in chucks of our choosing. During our parsing step we read whatever data we need from our root files and then do Track matching and compute our Isolation values. The old parsing format, while flexible cannot handle these processing steps which necessitates this new method of parsing. 
 ###Examples
+delphes_parse.py at the moment is designed to work with the file structure on the Titans machine, so it is 
 
 ##Old Format
 ###Titans
