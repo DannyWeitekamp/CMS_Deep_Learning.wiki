@@ -1,19 +1,27 @@
 #Parsing Root Data
 
 ## Table of contents:  
+###New Format
+1. [Examples](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Parsing-Root-Data#examples)
+
+###Old Format
 1. [Titans](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Parsing-Root-Data#titans)
 2. [Functions](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Parsing-Root-Data#functions)
 3. [Classes](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Parsing-Root-Data#classes)
 4. [Examples](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Parsing-Root-Data#examples)
 
-##Titans
+##New Format
+###Examples
+
+##Old Format
+###Titans
 For those of you with access the CMS titans machine, navigate here for a tutorial:
 ```
 /notebooks/dweitekamp/CMS_SURF_2016/data_parse/Delphi_Parse.ipynb
 ```
 
-##Functions
-###ROOT_to_pandas
+###Functions
+####ROOT_to_pandas
 
 [CMS_SURF_2016](https://github.com/DannyWeitekamp/CMS_SURF_2016).[utils](https://github.com/DannyWeitekamp/CMS_SURF_2016/tree/master/utils).[data_parse](https://github.com/DannyWeitekamp/CMS_SURF_2016/blob/master/utils/data_parse.py).[ROOT_to_pandas](https://github.com/DannyWeitekamp/CMS_SURF_2016/blob/master/utils/data_parse.py#L73)
 
@@ -28,7 +36,7 @@ Extracts values from a .root file and writes them to a pandas frame. Essentially
 ***Returns:***  
 * `frame` - A Pandas data frame
 
-###leaves_from_obj
+####leaves_from_obj
 
 [CMS_SURF_2016](https://github.com/DannyWeitekamp/CMS_SURF_2016).[utils](https://github.com/DannyWeitekamp/CMS_SURF_2016/tree/master/utils).[data_parse](https://github.com/DannyWeitekamp/CMS_SURF_2016/blob/master/utils/data_parse.py).[leaves_from_obj](https://github.com/DannyWeitekamp/CMS_SURF_2016/blob/master/utils/data_parse.py#L44)
 
@@ -45,8 +53,8 @@ Takes the name of an object and a list of properties (Columns). Expands like So
 `leaves`- The a list of fully qualified leaf names  
 `columns`- The a list of column names. Expanded if a DataProcessingProcedure was given.  
 
-##Classes
-###DataProcessingProcedure
+###Classes
+####DataProcessingProcedure
 [CMS_SURF_2016](https://github.com/DannyWeitekamp/CMS_SURF_2016).[utils](https://github.com/DannyWeitekamp/CMS_SURF_2016/tree/master/utils).[data_parse](https://github.com/DannyWeitekamp/CMS_SURF_2016/blob/master/utils/data_parse.py).[DataProcessingProcedure](https://github.com/DannyWeitekamp/CMS_SURF_2016/blob/master/utils/data_parse.py#L14)
 ```python
 class DataProcessingProcedure():
@@ -59,7 +67,7 @@ class DataProcessingProcedure():
      input_leaves: The fully qualifed names of the leaves whose values func will take as inputs
      output_names: The names of the column headers for the outputs'''
 ```
-##Examples
+###Examples
 We can extract the data directly
 ```python
 particle_frame = ROOT_to_pandas("../data/ttbar_13TeV_80.root",
