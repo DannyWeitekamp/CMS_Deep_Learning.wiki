@@ -17,6 +17,19 @@ To speed up our preprocessing and make it more flexible we first need to parse o
 ###Examples
 At the moment delphes_parse.py is designed to work with the file structure on the Titans machine, so it does not require a fully qualified path to each directory of ROOT files, this can easily be changed in the code if one wants to use a different file structure.
 
+To write in HDF5 format:
+```
+python utils/delphes_parse.py qcd_lepFilter_13TeV
+```
+To write in msgpack format:
+```
+python utils/delphes_parse.py qcd_lepFilter_13TeV -m
+```
+
+Where qcd_lepFilter_13TeV can be replaced with any other names of directories that contain ROOT data. The output will go in qcd_lepFilter_13TeV/pandas_h5/ or qcd_lepFilter_13TeV/pandas_msg/ depending on what format you used. 
+The msgpack format creates two types of files .msg and .meta. The .msg format is the files, and the .meta contains information about how many rows in each data tables are used for each entry. The .meta files are necessary for quickly skipping over data during preprocessing.
+
+
 ##Old Format
 ###Titans
 For those of you with access the CMS titans machine, navigate here for a tutorial:
