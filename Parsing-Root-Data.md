@@ -29,6 +29,10 @@ python utils/delphes_parse.py qcd_lepFilter_13TeV -m
 Where qcd_lepFilter_13TeV can be replaced with any other names of directories that contain ROOT data. The output will go in qcd_lepFilter_13TeV/pandas_h5/ or qcd_lepFilter_13TeV/pandas_msg/ depending on what format you used. 
 The msgpack format creates two types of files .msg and .meta. The .msg format is the files, and the .meta contains information about how many rows in each data tables are used for each entry. The .meta files are necessary for quickly skipping over data during preprocessing.
 
+In both hdf5 and msgpack format you can choose the number of samples to parse using the -n flag. It is recommended that you set the -n flag otherwise all of the data will be parsed which could lead to your disk being overfilled.
+```
+python utils/delphes_parse.py qcd_lepFilter_13TeV -m -n 200000
+```
 
 ##Old Format
 ###Titans
