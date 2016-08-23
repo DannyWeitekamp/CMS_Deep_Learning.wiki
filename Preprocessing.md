@@ -23,7 +23,7 @@
 * `label_dir_pairs`- a list of tuples of the form (label, directory) where the directory contains tables containing data of all the same event types.
 * `start`- Where to start reading (as if all of the files are part of one long list)
 * `num_samples`- The number of samples to read
-* `object_profiles`- A list of ObjectProfile(s) corresponding to each type of observable object and its preprocessing steps
+* `object_profiles`- A list of ObjectProfile(s) corresponding to each type of observable object and its preprocessing steps. The order of the ObjectProfiles in this list dictates the order or the input X list.
 * `observ_types`- The column headers for the data to be read from the panadas table
 
 ***Returns:***
