@@ -44,7 +44,7 @@ model.add(merged)
 model.add(Dense(10, activation='softmax'))
 model.add(Dense(10, activation='softmax'))
 ```
-To keep track of absolutely everything we need to wrap our Keras code in a `KerasTrial` so that everything that we input can be saved and cryptographically hashed for unique identification. The functions we use to get and preprocess our data need to be wrapped in `DataProcedure`s. The `DataProcedure` class wraps any function that returns a tuple (X,Y) or a generator which may also be constructed from `DataProcedure`s. We pass our `DataProcedure`s into `setTrain()` and `setValidation()`. When the `exectute()` is called they grab the data and start training.
+To keep track of absolutely everything we need to wrap our Keras code in a `KerasTrial` so that everything that we input can be saved and cryptographically hashed for unique identification. The functions we use to get and preprocess our data need to be wrapped in `DataProcedure`s. The `DataProcedure` class wraps any function that returns a tuple (X,Y) or a generator that returns batches of data in the form (X,Y). We pass our `DataProcedure`s into `setTrain()` and `setValidation()`. When the `exectute()` is called they grab the data and start training.
 ```python
 #Define a function for our DataProcedure. Note: it must return X,Y
 def myGetXY(thousand, one, b=784, d=10):
