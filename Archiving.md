@@ -17,7 +17,6 @@ if __package__ is None:
 	import sys, os
 	sys.path.append(os.path.realpath("/data/shared/Software/"))
 from CMS_SURF_2016.utils.archiving import PreprocessingProcedure, KerasTrial, get_all_preprocessing, get_all_trials
-from CMS_SURF_2016.utils.metrics import plot_history
 from keras.models import Sequential, Model
 from keras.layers import Dense, Flatten, Reshape, Activation, Dropout, Convolution2D, Merge, Input
 from keras.callbacks import EarlyStopping
@@ -84,6 +83,7 @@ Normally at this point you would be responsible for storing the training history
 ```python
 from keras.utils.visualize_util import plot
 from IPython.display import Image, display
+from CMS_SURF_2016.utils.plot import plot_history
 #Luckily no information was lost. We can still get the training history for the trial.
 history = trial.get_history()
 plot_history([('myhistory', history)])
