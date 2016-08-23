@@ -74,7 +74,7 @@ trial.setCompilation(optimizer='rmsprop',
 #Set the fit parameters
 trial.setFit(callbacks = [earlystopping], nb_epoch=18)
 ```
-Finally we can execute everything using the parameters that we just set. If we were to run `execute()` a second time it would simply tell us that the trial had already been completed. If we really want to run the trial again...TODO(write about redo)
+Finally we can execute everything using the parameters that we just set. If we were to run `execute()` a second time it would simply tell us that the trial had already been completed. If we really want to run the trial again we can simply do trial.execute(redo=True)
 ```python
 #Execute the trial running fitting on each preprocessing procedure in turn 
 trial.execute()
