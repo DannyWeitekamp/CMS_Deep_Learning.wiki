@@ -8,7 +8,7 @@
 Have you ever trained a neutral network, tweaked one little thing and then wished that you still had the results from your previous run? Then you might consider archiving everything you do in Keras with CMS_SURF_2016.utils.archiving. Archiving is a great way to speed up your workflow. Instead of running one network or a series of networks and then dedicating an iPython notebook or script to the results, you can quickly iterate in one notebook or script and everything that you do will be stored -- the model architecture, best weights, training history, compilation parameters, fit parameters, preprocessing procedures, etc. Then all of this information can be easily searched for in your archive.
 
 ##Examples:
-We start our new workflow as usual. We build our neural network model, with the added requirement that we name all of our layers explicitly. If we don't name them explicitly then the model will not be properly hashed. Warning: if you don't explicitly name your models you run the risk of rerunning the same thing multiple times. 
+We start our new workflow as usual, by simply building our model. 
 
 ```python
 %matplotlib inline
