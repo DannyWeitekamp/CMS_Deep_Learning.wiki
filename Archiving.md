@@ -80,7 +80,7 @@ Finally we can execute everything using the parameters that we just set. If we w
 trial.execute()
 print("OK IT FINISHED!")
 ```
-Normally at this point you would be responsible for storing the training history, model and weights. In addition you would have to concoct a naming scheme so that you can get that information back later. With Archiving you don't need to worry about any of that. It is all done automatically.
+Normally at this point you would be responsible for storing the training history, model and weights. In addition you would have to concoct a naming scheme so that you can get that information back later. With Archiving that whole process is streamlined and automated.
 ```python
 from keras.utils.visualize_util import plot
 from IPython.display import Image, display
