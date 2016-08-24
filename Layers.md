@@ -16,3 +16,9 @@ is really applying `[:,:,0:10:2]` to the input tensor.
 Each slice takes the form of `start:end:stepsize`, where `start:end` implies `start:end:1` and omitting start or end implies that the slice has a lower bound of 0 or the end of the axis respectively. 
 
 ##Lorentz Layer
+The Lorentz layer applies the relativistic Lorentz transformation to inputs of shape `(batch_size, N, 4)`, where each of N 4-vectors have a set of 3 weights corresponding to a boost relative to the lab frame. A boost matrix is found for each N sets of boost coordinates, and is applied to each of N 4-vectors independently. In short training resolves the coordinates of each boost, and each forward pass of the network applies the boost.
+```python
+slicedA = Slice("[:,0:4]")(input)
+slicedB = Slice("[:,4:9]")(input)
+lorentzApplied = Lorentz()(slicedA)
+```
