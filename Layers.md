@@ -20,5 +20,6 @@ The Lorentz layer applies the relativistic Lorentz transformation to inputs of s
 ```python
 slicedA = Slice("[:,0:4]")(input)
 slicedB = Slice("[:,4:9]")(input)
-lorentzApplied = Lorentz()(slicedA)
+lorentzApplied = Lorentz(sphereCoords=False, vec_start=0)(slicedA)
 ```
+The argument `sphereCoords` if set to True will find the weights in (theta, phi, mag) coordinates instead of Cartesian coordinates. The argument `vec_start` determines where in the final dimension of the input to start reading each 4-vector. By default it reads from 0 (the 1st position) to 3 (the 4th positon).   
