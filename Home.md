@@ -9,7 +9,7 @@ This is Danny Weitekamp's repository for the the Caltech 2016 SURF. This wiki wi
 4. [Callbacks](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Callbacks)  
   4.1 [SmartCheckpoint](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Callbacks#smartcheckpoint)  
   4.2 [OverfitStopping](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Callbacks#overfitstopping)  
-5. [Layers]()  
+5. [Layers](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Layers)  
   5.1 [LorentzLayer](https://github.com/DannyWeitekamp/CMS_SURF_2016/wiki/Layers#lorentzlayer)
 
 
