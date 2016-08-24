@@ -11,8 +11,8 @@ Taking note that the the user is protected from slicing on the dimension that ho
 ```python
 Slice("[:,0:10:2]")
 ```
-is really applying [:,:,0:10:2] to the input tensor.
+is really applying `[:,:,0:10:2]` to the input tensor.
 
-Each slice takes the form of start:end:stepsize, where start:end implies start:end:1 and omitting start or end implies that the slice has a lower bound of 0 or the end of the axis respectively. 
+Each slice takes the form of `start:end:stepsize`, where `start:end` implies `start:end:1` and omitting start or end implies that the slice has a lower bound of 0 or the end of the axis respectively. 
 
 ##Lorentz Layer
